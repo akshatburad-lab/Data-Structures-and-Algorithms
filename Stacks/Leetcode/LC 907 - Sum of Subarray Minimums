@@ -1,0 +1,50 @@
+class Solution {
+public:
+    int sumSubarrayMins(vector<int>& arr) {
+        int n=arr.size();
+        int M= 1e9+7;
+        stack <int> st;
+
+        vector <int> nse (n,0); //right to left, increasing monotonic stack
+        vector <int> pse (n,0); //left to right, increasing monotonic stack
+
+        for(int i=0; i<n; i++){
+            while(!st.empty() && arr[st.top()]>arr[i]){
+                st.pop();
+            }
+            if(st.empty()){
+                pse[i]=-1;
+            }
+            else{
+                pse[i]=st.top();                
+            }
+            st.push(i);
+        }
+        while(!st.empty()){
+            st.pop();
+        }
+
+        for(int i=n-1; i>=0; i--){
+            while(!st.empty() && arr[st.top()]>=arr[i]){
+                st.pop();
+            }
+            if(st.empty()){
+                nse[i]=n;
+            }
+            else{
+                nse[i]=st.top();                
+            }
+            st.push(i);
+        }
+
+        long long sum=0;
+        for(int i=0; i<n; i++){
+        long long ls=i-pse[i];
+        long long rs=nse[i]-i;
+
+        long long position = ls*rs;
+        sum=(sum+(position*arr[i])%M)%M;
+        }
+        return sum;
+    }
+};
