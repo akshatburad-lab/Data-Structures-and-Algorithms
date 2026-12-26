@@ -1,0 +1,11 @@
+##  Basic Stack
+
+```cpp
+stack<int> st;
+
+st.push(x);       // Insert element
+st.pop();         // Remove top element
+st.top();         // Access top element
+st.empty();       // Check if empty
+st.size();        // Get size
+```
