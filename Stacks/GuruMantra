@@ -1,0 +1,7 @@
+Guru mantra
+- Greater → Decreasing stack
+- Smaller → Increasing stack
+- Next → Right to Left LOOP
+- Previous → Left to Right LOOP
+- Index required → st.top()
+- Value required → arr[st.top()] 
