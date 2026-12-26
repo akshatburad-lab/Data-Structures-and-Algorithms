@@ -1,5 +1,5 @@
 stack<int> st;
-vector<int> nge(n, -1);
+vector<int> nge(n, 0);
 
 // RIGHT TO LEFT
 // DECREASING MONOTONIC STACK
