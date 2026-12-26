@@ -1,0 +1,41 @@
+class MinStack {
+public:
+    stack<long long> st;
+    long long mini;
+
+    MinStack() {
+        
+    }
+    
+    void push(int value) {
+        if(st.empty()) {
+            st.push(value);
+            mini = value;
+        }
+        else if(value >= mini) {
+            st.push(value);
+        }
+        else {
+            st.push(2LL * value - mini);
+            mini = value;
+        }
+    }
+    
+    void pop() {
+        if(st.top() < mini) {
+            mini = 2 * mini - st.top();
+        }
+        st.pop();
+    }
+    
+    int top() {
+        if(st.top() < mini) {
+            return mini;
+        }
+        return st.top();
+    }
+    
+    int getMin() {
+        return mini;
+    }
+};
