@@ -1,0 +1,21 @@
+stack<int> st;
+vector<int> pge(n, 0);
+
+// LEFT TO RIGHT
+// DECREASING MONOTONIC STACK
+
+for(int i = 0; i < n; i++) {
+
+    while(!st.empty() && arr[st.top()] <= arr[i]) {
+        st.pop();
+    }
+
+    if(st.empty()) {
+        pge[i] = -1;
+    }
+    else {
+        pge[i] = st.top();
+    }
+
+    st.push(i);
+}
